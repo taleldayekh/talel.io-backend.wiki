@@ -1,8 +1,9 @@
 # Articles
 
-| HTTP Method | Description                             | Resource              | Success Code | Failure Code |
-|-------------|-----------------------------------------|-----------------------|--------------|--------------|
-| POST        | [Create an article](#create-an-article) | /\<version\>/articles | 201          | 400, 403     |
+| HTTP Method | Description                                                 | Resource                       | Success Code | Failure Code |
+|-------------|-------------------------------------------------------------|--------------------------------|--------------|--------------|
+| POST        | [Create an article](#create-an-article)                     | /\<version\>/articles          | 201          | 400, 403     |
+| GET         | [Retrieve a specific article](#retrieve-a-specific-article) | /\<version\>/articles/\<slug\> | 200          | 404          |
 
 ## Create an Article
 
@@ -26,6 +27,8 @@ https://api.talel.io/v1/articles \
 ```
 
 ### Success Response
+
+Response Body
 
 ```shell
 201: CREATED
@@ -95,4 +98,87 @@ https://api.talel.io/v1/articles \
     "type": "Forbidden"
   }
 }
+```
+
+## Retrieve a Specific Article
+
+### Request
+
+```shell
+curl -X GET \
+https://api.talel.io/v1/articles/<slug>
+```
+
+### Success Response
+
+Response Body
+
+```shell
+200: OK
+
+{
+  "meta": {
+    "adjacent_articles": {
+      "next": {
+        "title": "Next Article",
+        "slug": "next-article"
+      },
+      "prev": {
+        "title": "Prev Article",
+        "slug": "prev-article"
+      }
+    }
+  },
+  "article": {
+    "id": 1,
+    "created_at": "1986-06-05T00:00:00.000000",
+    "updated_at": null,
+    "title": "Article Title",
+    "slug": "article-title",
+    "body": "# Article Body",
+    "html": "<h1>Article Body</h1>",
+    "featured_image": "/s3/url/to/featured_image.jpg" | null,
+    "meta_description": "Article description",
+    "url": "https://www.talel.io/articles/article-title"
+  }
+}
+```
+
+### Error Response
+
+```shell
+404: NOT FOUND
+
+{
+  "error": {
+    "message": "Article not found",
+    "status": 404,
+    "type": "Not Found"
+  }
+}
+```
+
+# Health
+
+| HTTP Method | Description                                           | Resource            | Success Code | Failure Code |
+|-------------|-------------------------------------------------------|---------------------|--------------|--------------|
+| GET         | [Check backend API health](#check-backend-api-health) | /\<version\>/health | 200          |              |
+
+## Check Backend API Health
+
+### Request
+
+```shell
+curl -X GET \
+https://api.talel.io/v1/health
+```
+
+### Success Response
+
+Response Body
+
+```shell
+200: OK
+
+👍🏼
 ```
