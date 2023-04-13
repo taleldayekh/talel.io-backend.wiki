@@ -35,6 +35,16 @@ Response Body
 
 {
   "id" 1,
+  "user_id": 1,
+  "created_at": "1986-06-05T00:00:00.000000",
+  "updated_at": null,
+  "title": "Article Title",
+  "slug": "article-title",
+  "body": "# Article Body",
+  "html": "<h1>Article Body</h1>",
+  "featured_image": "/s3/url/to/featured_image.jpg" | null,
+  "meta_description": "Article description",
+  "url": "https://www.talel.io/articles/article-title"
 }
 ```
 
