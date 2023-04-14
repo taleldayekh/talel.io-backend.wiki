@@ -103,7 +103,7 @@ Response Body
 
 {
   "error": {
-    "message": "<pyjwt error>",
+    "message": "<pyjwt_error>",
     "status": 403,
     "type": "Forbidden"
   }
@@ -164,6 +164,110 @@ Response Body
     "message": "Article not found",
     "status": 404,
     "type": "Not Found"
+  }
+}
+```
+
+# Assets
+
+| HTTP Method | Description                     | Resource                   | Success Code | Failure Code |
+|-------------|---------------------------------|----------------------------|--------------|--------------|
+| POST        | [Upload images](#upload-images) | /\<version\>/assets/images | 200          | 400, 403     |
+
+## Upload Images
+
+### Request
+
+```shell
+curl -X POST \
+https://api.talel.io/v1/assets/images \
+-H "Authorization: Bearer <access_token>" \
+-H "Content-Type: multipart/form-data" \
+-F "<name>=<content>"
+```
+
+### Success Response
+
+Response Body
+
+```shell
+200: OK
+
+{
+  "image_objects_urls": ["https://s3.amazonaws.com/<bucket>/<user_id>/images/<image_file>"]
+}
+```
+
+### Error Response
+
+```shell
+400: BAD REQUEST
+
+{
+  "error": {
+    "message": "One or more image files are of invalid type",
+    "status": 400,
+    "type": "Bad Request"
+  }
+}
+```
+
+```shell
+400: BAD REQUEST
+
+{
+  "error": {
+    "message": "One or more image files are too large",
+    "status": 400,
+    "type": "Bad Request"
+  }
+}
+```
+
+```shell
+400: BAD REQUEST
+
+{
+  "error": {
+    "message": "<aws_error>",
+    "status": 400,
+    "type": "Bad Request"
+  }
+}
+```
+
+```shell
+403: FORBIDDEN
+
+{
+  "error": {
+    "message": "No authorization header provided",
+    "status": 403,
+    "type": "Forbidden"
+  }
+}
+```
+
+```shell
+403: FORBIDDEN
+
+{
+  "error": {
+    "message": "No authorization token provided",
+    "status": 403,
+    "type": "Forbidden"
+  }
+}
+```
+
+```shell
+403: FORBIDDEN
+
+{
+  "error": {
+    "message": "<pyjwt_error>",
+    "status": 403,
+    "type": "Forbidden"
   }
 }
 ```
