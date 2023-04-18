@@ -29,7 +29,7 @@ https://api.talel.io/v1/articles \
 
 ### Success Response
 
-Response Body
+__Response Body__
 
 ```shell
 201: CREATED
@@ -126,19 +126,19 @@ https://api.talel.io/v1/users/<username>/articles
 
 ### Success Response
 
-Link Header
+__Link Header__
 
 URLs for the next and previous pagination values.
 
 `Link: </users/<username>/articles?page=3&limit=10>; rel="next", </users/<username>/articles?page=1&limit=10>; rel="prev"`
 
-X-Total-Count Header
+__X-Total-Count Header__
 
 Total number of articles for the queried users.
 
 `X-Total-Count: 100`
 
-Response Body
+__Response Body__
 
 ```shell
 200: OK
@@ -191,7 +191,7 @@ https://api.talel.io/v1/articles/<slug>
 
 ### Success Response
 
-Response Body
+__Response Body__
 
 ```shell
 200: OK
@@ -258,7 +258,7 @@ https://api.talel.io/v1/assets/images \
 
 ### Success Response
 
-Response Body
+__Response Body__
 
 ```shell
 200: OK
@@ -359,7 +359,7 @@ https://api.talel.io/v1/health
 
 ### Success Response
 
-Response Body
+__Response Body__
 
 ```shell
 200: OK
