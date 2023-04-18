@@ -1,9 +1,10 @@
 # Articles
 
-| HTTP Method | Description                                                 | Resource                       | Success Code | Failure Code |
-|-------------|-------------------------------------------------------------|--------------------------------|--------------|--------------|
-| POST        | [Create an article](#create-an-article)                     | /\<version\>/articles          | 201          | 400, 403     |
-| GET         | [Retrieve a specific article](#retrieve-a-specific-article) | /\<version\>/articles/\<slug\> | 200          | 404          |
+| HTTP Method | Description                                                           | Resource                                 | Success Code | Failure Code |
+|-------------|-----------------------------------------------------------------------|------------------------------------------|--------------|--------------|
+| POST        | [Create an article](#create-an-article)                               | /\<version\>/articles                    | 201          | 400, 403     |
+| GET         | [Retrieve all articles for a user](#retrieve-all-articles-for-a-user) | /\<version\>/users/\<username\>/articles | 200          | 400          |
+| GET         | [Retrieve a specific article](#retrieve-a-specific-article)           | /\<version\>/articles/\<slug\>           | 200          | 404          |
 
 ## Create an Article
 
@@ -37,7 +38,7 @@ Response Body
   "id" 1,
   "user_id": 1,
   "created_at": "1986-06-05T00:00:00.000000",
-  "updated_at": null,
+  "updated_at": "1986-06-05T00:00:00.000000" | null,
   "title": "Article Title",
   "slug": "article-title",
   "body": "# Article Body",
@@ -110,6 +111,75 @@ Response Body
 }
 ```
 
+## Retrieve All Articles for a User
+
+### Query Parameters
+
+__Pagination__: `?page=<number>&limit=<number>`
+
+### Request
+
+```shell
+curl -X GET \
+https://api.talel.io/v1/users/<username>/articles
+```
+
+### Success Response
+
+Link Header
+
+URLs for the next and previous pagination values.
+
+`Link: </users/<username>/articles?page=3&limit=10>; rel="next", </users/<username>/articles?page=1&limit=10>; rel="prev"`
+
+X-Total-Count Header
+
+Total number of articles for the queried users.
+
+`X-Total-Count: 100`
+
+Response Body
+
+```shell
+200: OK
+
+{
+  "user": {
+    "username": "talel",
+    "location": "berlin",
+    "avatar_url": "/s3/url/to/avatar.jpg"
+  },
+  "articles": [
+    {
+      "id": 1,
+      "created_at": "1986-06-05T00:00:00.000000",
+      "updated_at": "1986-06-05T00:00:00.000000" | null,
+      "title": "Article Title",
+      "slug": "article-title",
+      "body": "# Article Body",
+      "html": "<h1>Article Body</h1>",
+      "featured_image": "/s3/url/to/featured_image.jpg" | null,
+      "meta_description": "Article description",
+      "url": "https://www.talel.io/articles/article-title"
+    }
+  ]
+}
+```
+
+### Error Response
+
+```shell
+400: BAD REQUEST
+
+{
+  "error": {
+    "message": "Expected numeric query parameters",
+    "status": 400,
+    "type": "Bad Request"
+  }
+}
+```
+
 ## Retrieve a Specific Article
 
 ### Request
@@ -142,7 +212,7 @@ Response Body
   "article": {
     "id": 1,
     "created_at": "1986-06-05T00:00:00.000000",
-    "updated_at": null,
+    "updated_at": "1986-06-05T00:00:00.000000" | null,
     "title": "Article Title",
     "slug": "article-title",
     "body": "# Article Body",
