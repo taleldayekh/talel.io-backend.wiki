@@ -1,7 +1,7 @@
 # Articles
 
 | HTTP Method | Description                                                           | Resource                                 | Success Code | Failure Code |
-|-------------|-----------------------------------------------------------------------|------------------------------------------|--------------|--------------|
+| ----------- | --------------------------------------------------------------------- | ---------------------------------------- | ------------ | ------------ |
 | POST        | [Create an article](#create-an-article)                               | /\<version\>/articles                    | 201          | 400, 403     |
 | GET         | [Retrieve all articles for a user](#retrieve-all-articles-for-a-user) | /\<version\>/users/\<username\>/articles | 200          | 400          |
 | GET         | [Retrieve a specific article](#retrieve-a-specific-article)           | /\<version\>/articles/\<slug\>           | 200          | 404          |
@@ -11,7 +11,7 @@
 ### Request Body Parameters
 
 | Parameter        | Type   | Required |
-|------------------|--------|----------|
+| ---------------- | ------ | -------- |
 | title            | string | Yes      |
 | body             | string | Yes      |
 | meta_description | string | Yes      |
@@ -29,7 +29,7 @@ https://api.talel.io/v1/articles \
 
 ### Success Response
 
-__Response Body__
+**Response Body**
 
 ```shell
 201: CREATED
@@ -115,7 +115,7 @@ __Response Body__
 
 ### Query Parameters
 
-__Pagination__: `?page=<number>&limit=<number>`
+**Pagination**: `?page=<number>&limit=<number>`
 
 ### Request
 
@@ -126,19 +126,19 @@ https://api.talel.io/v1/users/<username>/articles
 
 ### Success Response
 
-__Link Header__
+**Link Header**
 
 URLs for the next and previous pagination values.
 
 `Link: </users/<username>/articles?page=3&limit=10>; rel="next", </users/<username>/articles?page=1&limit=10>; rel="prev"`
 
-__X-Total-Count Header__
+**X-Total-Count Header**
 
-Total number of articles for the queried users.
+Total number of articles for the queried user.
 
 `X-Total-Count: 100`
 
-__Response Body__
+**Response Body**
 
 ```shell
 200: OK
@@ -191,7 +191,7 @@ https://api.talel.io/v1/articles/<slug>
 
 ### Success Response
 
-__Response Body__
+**Response Body**
 
 ```shell
 200: OK
@@ -202,11 +202,11 @@ __Response Body__
       "next": {
         "title": "Next Article",
         "slug": "next-article"
-      },
+      } | null,
       "prev": {
         "title": "Prev Article",
         "slug": "prev-article"
-      }
+      } | null
     }
   },
   "article": {
@@ -241,7 +241,7 @@ __Response Body__
 # Assets
 
 | HTTP Method | Description                     | Resource                   | Success Code | Failure Code |
-|-------------|---------------------------------|----------------------------|--------------|--------------|
+| ----------- | ------------------------------- | -------------------------- | ------------ | ------------ |
 | POST        | [Upload images](#upload-images) | /\<version\>/assets/images | 200          | 400, 403     |
 
 ## Upload Images
@@ -258,7 +258,7 @@ https://api.talel.io/v1/assets/images \
 
 ### Success Response
 
-__Response Body__
+**Response Body**
 
 ```shell
 200: OK
@@ -345,7 +345,7 @@ __Response Body__
 # Health
 
 | HTTP Method | Description                                           | Resource            | Success Code | Failure Code |
-|-------------|-------------------------------------------------------|---------------------|--------------|--------------|
+| ----------- | ----------------------------------------------------- | ------------------- | ------------ | ------------ |
 | GET         | [Check backend API health](#check-backend-api-health) | /\<version\>/health | 200          |              |
 
 ## Check Backend API Health
@@ -359,7 +359,7 @@ https://api.talel.io/v1/health
 
 ### Success Response
 
-__Response Body__
+**Response Body**
 
 ```shell
 200: OK
