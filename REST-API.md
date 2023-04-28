@@ -43,6 +43,7 @@ https://api.talel.io/v1/articles \
   "slug": "article-title",
   "body": "# Article Body",
   "html": "<h1>Article Body</h1>",
+  "table_of_contents": "<div><ul>...</ul></div>",
   "featured_image": "/s3/url/to/featured_image.jpg" | null,
   "meta_description": "Article description",
   "url": "https://www.talel.io/articles/article-title"
@@ -158,6 +159,7 @@ Total number of articles for the queried user.
       "slug": "article-title",
       "body": "# Article Body",
       "html": "<h1>Article Body</h1>",
+      "table_of_contents": "<div><ul>...</ul></div>",
       "featured_image": "/s3/url/to/featured_image.jpg" | null,
       "meta_description": "Article description",
       "url": "https://www.talel.io/articles/article-title"
@@ -217,6 +219,7 @@ https://api.talel.io/v1/articles/<slug>
     "slug": "article-title",
     "body": "# Article Body",
     "html": "<h1>Article Body</h1>",
+    "table_of_contents": "<div><ul>...</ul></div>",
     "featured_image": "/s3/url/to/featured_image.jpg" | null,
     "meta_description": "Article description",
     "url": "https://www.talel.io/articles/article-title"
