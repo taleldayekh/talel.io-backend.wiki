@@ -1,4 +1,4 @@
-# Database Entity Relationship Diagram
+# Database ERD
 
 ```mermaid
 erDiagram
