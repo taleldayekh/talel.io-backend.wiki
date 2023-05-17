@@ -1,5 +1,3 @@
-# Database ERD
-
 ```mermaid
 erDiagram
     ACCOUNT ||--|| USER : Contains
