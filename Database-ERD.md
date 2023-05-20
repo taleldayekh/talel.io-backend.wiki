@@ -2,23 +2,23 @@
 erDiagram
     ACCOUNT ||--|| USER : Contains
     ACCOUNT {
-        id SERIAL PK
+        id INTEGER PK
         created_at TIMESTAMP
         updated_at TIMESTAMP
         email VARCHAR(255)
-        password VARCHAR(255)
+        password VARCHAR(134)
         verified BOOLEAN
     }
 
     USER ||--o{ PROJECT : Creates
     USER ||--o{ ARTICLE : Creates
     USER {
-        id SERIAL PK
+        id INTEGER PK
         account_id INTEGER FK
         created_at TIMESTAMP
         updated_at TIMESTAMP
-        username VARCHAR(255)
-        location VARCHAR(255)
+        username VARCHAR(20)
+        location VARCHAR(50)
         avatar_url VARCHAR(255)
     }
 
@@ -33,17 +33,17 @@ erDiagram
     }
 
     ARTICLE {
-        id SERIAL PK
+        id INTEGER PK
         user_id INTEGER FK
         created_at TIMESTAMP
         updated_at TIMESTAMP
         title VARCHAR(255)
-        slug VARCHAR(255)
+        slug TEXT
         body TEXT
-        meta_description TEXT
         html TEXT
+        meta_description TEXT
         table_of_contents TEXT
         featured_image VARCHAR(255)
-        url VARCHAR(255)
+        url TEXT
     }
 ```
