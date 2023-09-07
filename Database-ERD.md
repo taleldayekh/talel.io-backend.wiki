@@ -10,8 +10,8 @@ erDiagram
         verified BOOLEAN
     }
 
-    USER ||--o{ PROJECT : Creates
     USER ||--o{ ARTICLE : Creates
+    USER ||--o{ PAID_ARTICLE : Creates
     USER {
         id INTEGER PK
         account_id INTEGER FK
@@ -22,16 +22,7 @@ erDiagram
         avatar_url VARCHAR(255)
     }
 
-    PROJECT {
-        id SERIAL PK
-        user_id INTEGER FK
-        created_at TIMESTAMP
-        updated_at TIMESTAMP
-        title VARCHAR(255)
-        body TEXT
-        html TEXT
-    }
-
+    ARTICLE ||--o| PAID_ARTICLE : Extends
     ARTICLE {
         id INTEGER PK
         user_id INTEGER FK
@@ -45,5 +36,15 @@ erDiagram
         table_of_contents TEXT
         featured_image VARCHAR(255)
         url TEXT
+    }
+
+    PAID_ARTICLE {
+        id INTEGER PK
+        user_id INTEGER FK
+        article_id INTEGER FK
+        created_at TIMESTAMP
+        updated_at TIMESTAMP
+        body TEXT
+        html TEXT
     }
 ```
